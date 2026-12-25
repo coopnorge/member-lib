@@ -288,7 +288,7 @@ func TestWithEnvTag(t *testing.T) {
 			WithEnvTag("env"),
 			WithDefaultTag("default"),
 		)
-		assert.EqualError(t, err, "failed to load struct { Val string \"env:\\\"FOO\\\"\"; Struct configloader.Test \"env:\\\"SHOULD_FAIL\\\"\" }:\nerror processing field Struct.Val (string): ´env´ tag need to be at the end: [{Struct  configloader.Test env:\"SHOULD_FAIL\" 16 [1] false}]")
+		assert.EqualError(t, err, "failed to load struct { Val string \"env:\\\"FOO\\\"\"; Struct configloader.Test \"env:\\\"SHOULD_FAIL\\\"\" }:\nerror processing field Struct.Val (string): ´env´ tag needs to be at the end: [{Struct  configloader.Test env:\"SHOULD_FAIL\" 16 [1] false}]")
 	})
 }
 

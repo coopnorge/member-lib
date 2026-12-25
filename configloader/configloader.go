@@ -188,7 +188,7 @@ func (l *Loader) keyName(variable Field) (string, error) {
 		}
 	}
 	if len(fieldsWithEnv) > 0 {
-		return "", fmt.Errorf("´%s´ tag need to be at the end: %v", l.envTag, fieldsWithEnv)
+		return "", fmt.Errorf("´%s´ tag needs to be at the end: %v", l.envTag, fieldsWithEnv)
 	}
 
 	if name, found := variable.Last().Tag.Lookup(l.envTag); found {

@@ -80,7 +80,7 @@ func Exporters(_ context.Context, res *resource.Resource, traceURL, metricURL st
 		fmt.Sprintf("version:%s", ver),
 	}))
 	if err != nil {
-		return nil, nil, nil, fmt.Errorf("failed to start statsdogd client: %w", err)
+		return nil, nil, nil, fmt.Errorf("failed to start statsd client: %w", err)
 	}
 	me, err = NewDatadogMetricExporter(ddClient)
 	if err != nil {

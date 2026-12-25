@@ -47,7 +47,7 @@ type CircuitBreakerHandler interface {
 	Reset()
 }
 
-// CircuitBreaker component that is designed  to prevent sending execution that are likely to fail.
+// CircuitBreaker component that is designed to prevent sending executions that are likely to fail.
 type CircuitBreaker struct {
 	OnSuccess func() // OnSuccess will be called when Action can be processed, when state is StateClosed or StateHalfOpen
 	OnFailure func() // OnFailure will be triggered when CircuitBreaker moved to StateOpen and Action failed to execute and will return error.
@@ -67,7 +67,7 @@ func NewCircuitBreaker(cfg *Configuration) (*CircuitBreaker, error) {
 
 	restTimout, restTimoutErr := stringconv.ToWholeNumber[int32](cfg.ResetTimeout)
 	if restTimoutErr != nil {
-		return nil, errors.Join(fmt.Errorf(errTmpl, "ResetTimout in CircuitBreaker"), restTimoutErr)
+		return nil, errors.Join(fmt.Errorf(errTmpl, "ResetTimeout in CircuitBreaker"), restTimoutErr)
 	}
 
 	maxFailuresThreshold, maxFailuresThresholdErr := stringconv.ToWholeNumber[uint64](cfg.MaxFailuresThreshold)

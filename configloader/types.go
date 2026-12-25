@@ -1,4 +1,4 @@
-//nolint:gocritic // Explcitiness is good.
+//nolint:gocritic // Explicitness is good.
 package configloader
 
 import (
